@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morocco Cafe tur visual</title>
+<meta name="claude:search" content="Tur visual interaktif sembilan render interior Morocco Cafe: bar dengan ceruk lengkung hijau, booth beludru hijau, jendela lengkung Maroko dan pintu kayu ukir. Pengunjung mulai dari denah dengan titik posisi kamera, lalu berpindah antar-sudut, memperbesar dan menggeser gambar. Galeri bernuansa terakota dan hijau, seperti virtual tour atau walkthrough kafe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ece1,#17120f);--ink:light-dark(#241a14,#f3e9dd);--mute:light-dark(#6b5a4c,#b7a796);--terra:#b4472b;--green:#2f5a43;--line:light-dark(#e3d6c5,#2e2520)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;padding:20px max(4vw,16px) 14px;border-top:8px solid var(--green)}
+h1{font:600 clamp(32px,5vw,50px)/1.05 Fraunces,Georgia,serif;margin:0}
+.sub{color:var(--mute);margin:4px 0 0}
+.count{font-size:15px;color:var(--mute)}
+.count b{color:var(--terra);font-size:22px}
+main{padding:0 max(4vw,16px)}
+.stage{position:relative;background:#0e0b09;border-radius:10px;overflow:hidden;aspect-ratio:21/9;touch-action:none;user-select:none}
+.stage.plan{aspect-ratio:2400/1434;background:#fff}
+.stage img.main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0;transition:opacity .35s}
+.stage.zoom{cursor:grab}.stage.zoom.drag{cursor:grabbing}
+.stage.fading img.main{opacity:0}
+.pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:3px solid #fff;background:var(--terra);color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pin:hover,.pin:focus-visible{background:var(--green);outline:none}
+.stage.zoom .pin{display:none}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#241a14;font-size:24px;cursor:pointer;display:grid;place-items:center}
+.nav.prev{left:12px}.nav.next{right:12px}
+.nav:focus-visible,.tool:focus-visible,.thumb:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.tools{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+.tool{min-height:44px;padding:0 14px;border-radius:8px;border:0;background:rgba(255,255,255,.9);color:#241a14;font:600 14px Archivo,sans-serif;cursor:pointer}
+.info{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px 40px;padding:18px 0 8px;border-bottom:1px solid var(--line)}
+.info h2{font:600 clamp(24px,3vw,32px)/1.1 Fraunces,Georgia,serif;margin:0}
+.info h2 small{display:block;font:600 15px Archivo,sans-serif;color:var(--terra);margin-bottom:4px}
+.info p{margin:0;color:var(--mute);max-width:62ch}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 0 20px}
+.thumb{flex:0 0 auto;width:clamp(150px,18vw,200px);scroll-snap-align:start;border:0;padding:0;background:none;color:var(--ink);text-align:left;cursor:pointer;font:14px/1.3 Archivo,sans-serif}
+.thumb img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:6px;border:3px solid transparent;background:#fff}
+.thumb[aria-current=true] img{border-color:var(--terra)}
+.thumb b{display:block;margin-top:6px}
+footer{padding:18px max(4vw,16px) 28px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:8px}
+@media(max-width:700px){.info{grid-template-columns:minmax(0,1fr)}.stage:not(.plan){aspect-ratio:4/3}.pin{width:36px;height:36px;font-size:14px}.nav{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.stage img.main{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Morocco Cafe</h1>
+    <p class="sub">Tur visual progres desain interior · WP build · Desember 2026</p>
+  </div>
+  <div class="count"><b id="cur">Denah</b> · 9 sudut pandang</div>
+</header>
+<main>
+  <div class="stage" id="stage">
+    <img class="main" id="img" alt="">
+    <div id="pins"></div>
+    <button class="nav prev" id="prev" aria-label="Sebelumnya">‹</button>
+    <button class="nav next" id="next" aria-label="Berikutnya">›</button>
+    <div class="tools">
+      <button class="tool" id="zoom">Perbesar</button>
+      <button class="tool" id="full">Layar penuh</button>
+    </div>
+  </div>
+  <section class="info" aria-live="polite">
+    <h2 id="title"></h2>
+    <p id="desc"></p>
+  </section>
+  <nav class="strip" id="strip" aria-label="Semua tampilan"></nav>
+</main>
+<footer>Render fotorealistis dibuat dengan AI (Nano Banana Pro) dari model SketchUp. Detail kecil seperti tanaman, orang dan pemandangan luar dapat berbeda dari desain akhir. Titik pada denah menunjukkan posisi kamera tiap sudut. Gunakan tombol panah atau keyboard ← → untuk berpindah.</footer>
+<script>
+{
+const V=[
+ {t:'Denah dan posisi kamera',a:'Denah',d:'Denah lantai Morocco Cafe: dapur dan bar di atas, area makan di kiri dan kanan koridor tengah berkarpet, teras luar dan tangga masuk di bawah. Klik nomor untuk melihat sudut dari titik itu.',src:'img/plan.jpg',th:'img/t0.jpg',plan:1,
+  pins:[[1,50.2,44.3],[2,89.6,46.4],[3,35.3,29.7],[4,8.7,13.1],[5,31.4,28.1],[6,51.1,8.4],[7,46.2,14.5],[8,55.1,30.3],[9,70.8,14.5]]},
+ {t:'Karpet menuju bar',a:'Sudut 1',d:'Poros tengah dari pintu masuk: karpet bermotif mengarah ke bar dengan dinding terakota, ceruk lengkung marmer hijau, panel mashrabiya dan lentera kuningan.'},
+ {t:'Area duduk diagonal',a:'Sudut 2',d:'Booth beludru hijau berangka kayu dan rotan, kursi beige, kolom plester dan plafon coffered dengan lampu tersembunyi.'},
+ {t:'Bar dari dekat',a:'Sudut 3',d:'Meja bar melengkung marmer hijau, ceruk lengkung dengan rak botol, lampu gantung kuningan berlubang dan dinding keramik terakota.'},
+ {t:'Booth menghadap jendela',a:'Sudut 4',d:'Deretan booth hijau menghadap jendela lengkung bergaya Maroko dengan bingkai emas, lentera dinding di plakat hijau dan kolom besar.'},
+ {t:'Lorong sepanjang bar',a:'Sudut 5',d:'Lorong panjang dengan bar marmer hijau di kiri, sekat lipat kayu gelap di tengah, pintu kayu ukir di ujung ruangan.'},
+ {t:'Aula dari balik bar',a:'Sudut 6',d:'Pandangan simetris dari balik mesin espresso ke portal lengkung, karpet koridor dan deretan jendela di kedua sisi.'},
+ {t:'Area duduk sisi jendela',a:'Sudut 7',d:'Booth, meja bundar dan kursi beige di sepanjang dinding jendela lengkung dengan lentera kuningan.'},
+ {t:'Sisi bar menuju pintu',a:'Sudut 8',d:'Bar marmer hijau dan lemari kayu terang di kiri, meja bundar di depan dan pintu kayu ukir lengkung di ujung.'},
+ {t:'Sudut pintu kayu',a:'Sudut 9',d:'Sudut ruang makan dengan jendela lengkung tinggi, pintu ganda kayu merah tua, lampu dinding dan pot pampas.'}
+];
+V.forEach((v,i)=>{if(i){v.src=`img/v${i}.jpg`;v.th=`img/t${i}.jpg`}});
+const $=id=>document.getElementById(id);
+const stage=$('stage'),img=$('img'),pins=$('pins'),strip=$('strip');
+let cur=0,z=1,px=0,py=0;
+strip.innerHTML=V.map((v,i)=>`<button class="thumb" id="th${i}" data-i="${i}"><img src="${v.th}" alt="" loading="lazy"><b>${i?i+'. ':''}${v.t}</b></button>`).join('');
+V.forEach(v=>{const p=new Image();p.src=v.src});
+function apply(){img.style.transform=`translate(${px}px,${py}px) scale(${z})`}
+function setZoom(on){z=on?2.5:1;px=on?-stage.clientWidth*.75:0;py=on?-stage.clientHeight*.75:0;stage.classList.toggle('zoom',on);$('zoom').textContent=on?'Kecilkan':'Perbesar';apply()}
+function show(i,push){
+  cur=(i+V.length)%V.length;const v=V[cur];
+  setZoom(false);
+  stage.classList.add('fading');
+  setTimeout(()=>{img.src=v.src;img.alt=v.t;stage.classList.toggle('plan',!!v.plan);img.style.objectFit=v.plan?'contain':'cover';stage.classList.remove('fading')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:180);
+  $('cur').textContent=cur?`${cur} / 9`:'Denah';
+  $('title').innerHTML=`<small>${v.a}</small>`;$('title').append(v.t);
+  $('desc').textContent=v.d;
+  pins.innerHTML=(v.pins||[]).map(([n,x,y])=>`<button class="pin" style="left:${x}%;top:${y}%" data-v="${n}" aria-label="Buka sudut ${n}: ${V[n].t}">${n}</button>`).join('');
+  strip.querySelectorAll('.thumb').forEach((t,k)=>t.setAttribute('aria-current',k===cur));
+  $('th'+cur).scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+  const h=cur?'#sudut-'+cur:'#denah';
+  if(push!==false&&location.hash!==h)history.replaceState(null,'',h);
+}
+function fromHash(){const m=/^#sudut-(\d)$/.exec(location.hash);return m?Math.min(9,Math.max(1,+m[1])):0}
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+strip.onclick=e=>{const t=e.target.closest('.thumb');if(t)show(+t.dataset.i)};
+pins.onclick=e=>{const p=e.target.closest('.pin');if(p)show(+p.dataset.v)};
+$('zoom').onclick=()=>setZoom(z===1);
+$('full').onclick=()=>{try{const r=document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen();r&&r.catch&&r.catch(()=>{})}catch(e){}};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1);else if(e.key==='Escape'&&z>1)setZoom(false)});
+img.addEventListener('dblclick',()=>setZoom(z===1));
+let drag=null;
+stage.addEventListener('pointerdown',e=>{if(z===1||e.target.closest('button'))return;drag={x:e.clientX-px,y:e.clientY-py};stage.classList.add('drag');stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;const w=stage.clientWidth,h=stage.clientHeight;px=Math.min(0,Math.max(w-w*z,e.clientX-drag.x));py=Math.min(0,Math.max(h-h*z,e.clientY-drag.y));apply()});
+const end=()=>{drag=null;stage.classList.remove('drag')};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+let sx=null;
+stage.addEventListener('touchstart',e=>{if(z===1)sx=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',e=>{if(sx===null||z>1)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1))});
+addEventListener('hashchange',()=>{const i=fromHash();if(i!==cur)show(i,false)});
+show(fromHash(),false);
+}
+</script>
+</body>
+</html>
